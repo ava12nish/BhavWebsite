@@ -3,7 +3,7 @@ import { Check, Music2 } from 'lucide-react'
 import AppleBadge from '../assets/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg'
 import bhavIcon from '../assets/collective/bhav-app-icon.png'
 import harmoniumIcon from '../assets/collective/harmonium-app-icon.png'
-import harmoniumPreview from '../assets/collective/harmonium-preview.jpg'
+import harmoniumPreview from '../assets/collective/harmonium-keyboard.png'
 import readScreen from '../assets/screenshots/Read.PNG'
 import calendarScreen from '../assets/screenshots/Calendar.PNG'
 
