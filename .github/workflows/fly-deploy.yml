@@ -2,16 +2,22 @@
 
 name: Fly Deploy
 on:
+  workflow_dispatch:
   push:
     branches:
       - main
+    paths:
+      - 'server/**'
+      - 'Dockerfile'
+      - 'requirements.txt'
+      - 'fly.toml'
 jobs:
   deploy:
     name: Deploy app
     runs-on: ubuntu-latest
     concurrency: deploy-group    # optional: ensure only one action runs at a time
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - uses: superfly/flyctl-actions/setup-flyctl@master
       - run: flyctl deploy --remote-only
         env:
