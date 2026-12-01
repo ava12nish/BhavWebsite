@@ -3,7 +3,7 @@ import { ArrowUpRight, Music2, Sparkles } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import bhavIcon from '../assets/collective/bhav-app-icon.png'
 import harmoniumIcon from '../assets/collective/harmonium-app-icon.png'
-import counterImage from '../assets/collective/bhav-counter.png'
+import counterImage from '../assets/collective/bhav-counter-front.png'
 
 const reveal = { initial: { opacity: 0, y: 24 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true }, transition: { duration: 0.65, ease: 'easeOut' as const } }
 
