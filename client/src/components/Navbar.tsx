@@ -11,11 +11,9 @@ import {
 } from "../components/ui/sheet"
 
 const navItems = [
-  { name: 'Home', path: '/' },
-  { name: 'Calendar', path: '/calendar' },
-  { name: 'Download', path: '/download' },
-  { name: 'About', path: '/about' },
-  { name: 'Contact', path: '/contact' },
+  { name: 'Apps', path: '/apps' },
+  { name: 'Finger Counter', path: '/counter' },
+  { name: 'Our Story', path: '/about' },
 ]
 
 export function Navbar() {
@@ -23,17 +21,18 @@ export function Navbar() {
   const location = useLocation()
 
   return (
-    <nav className="sticky top-0 z-50 w-full px-6 py-4 backdrop-blur-md bg-background/80 border-b border-border/40">
+    <nav className="sticky top-0 z-50 w-full px-5 sm:px-8 py-4 backdrop-blur-xl bg-[#F8F4EC]/90 border-b border-[#2b251e]/10">
       <div className="max-w-7xl mx-auto flex items-center justify-between">
         <Link to="/">
-          <motion.h1 
+          <motion.div
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="text-2xl sm:text-3xl font-bold font-marcellus cursor-pointer text-primary hover:opacity-90 flex items-center gap-2"
+            className="cursor-pointer hover:opacity-75 transition-opacity flex flex-col leading-none"
           >
-            Bhāv
-          </motion.h1>
+            <span className="text-[25px] font-marcellus text-[#241f19]">Bhav</span>
+            <span className="text-[8px] uppercase tracking-[.28em] text-[#8d5b32] mt-1">The Collective</span>
+          </motion.div>
         </Link>
 
         {/* Desktop menu */}
@@ -42,10 +41,10 @@ export function Navbar() {
             <li key={item.name}>
               <Link 
                 to={item.path} 
-                className={`px-4 py-2 rounded-xl transition-all duration-300 font-marcellus text-sm font-medium ${
+                className={`px-4 py-2 rounded-full transition-all duration-300 text-[13px] font-medium ${
                   location.pathname === item.path
-                    ? 'bg-primary/10 text-primary'
-                    : 'text-muted-foreground hover:bg-muted hover:text-foreground'
+                    ? 'bg-[#a95720]/10 text-[#8f4619]'
+                    : 'text-[#60584f] hover:bg-white/60 hover:text-[#241f19]'
                 }`}
               >
                 {item.name}
@@ -57,10 +56,10 @@ export function Navbar() {
         {/* Mobile menu */}
         <Sheet open={isOpen} onOpenChange={setIsOpen}>
           <SheetTrigger asChild>
-            <Button 
+            <Button
               variant="ghost" 
               size="icon"
-              className="md:hidden hover:bg-muted"
+              className="md:hidden hover:bg-white/70"
             >
               <Menu className="h-6 w-6 text-foreground" />
             </Button>

@@ -1,7 +1,8 @@
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
+import { BrowserRouter as Router, Navigate, Routes, Route } from 'react-router-dom'
 import { Navbar } from './components/Navbar'
 import Home from "./pages/Home"
-import Calendar from "./pages/Calendar"
+import Apps from "./pages/Apps"
+import Counter from "./pages/Counter"
 import About from "./pages/About"
 import Download from "./pages/Download"
 import Contact from "./pages/Contact"
@@ -13,10 +14,12 @@ export default function App() {
     <Router>
       <div className="min-h-screen flex flex-col bg-background text-foreground">
         <Navbar />
-        <main className="flex-grow p-4 sm:p-6 md:p-8">
+        <main className="flex-grow">
           <Routes>
             <Route path="/" element={<Home />} />
-            <Route path="/calendar" element={<Calendar />} />
+            <Route path="/apps" element={<Apps />} />
+            <Route path="/counter" element={<Counter />} />
+            <Route path="/calendar" element={<Navigate to="/" replace />} />
             <Route path="/about" element={<About />} />
             <Route path="/download" element={<Download />} />
             <Route path="/contact" element={<Contact />} />
@@ -29,6 +32,3 @@ export default function App() {
     </Router>
   )
 }
-
-
-

@@ -1,104 +1,25 @@
-//import React from 'react'
-import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/card'
 import { motion } from 'framer-motion'
-import { Instagram, Mail } from 'lucide-react'
-import SuvratAbout from "../assets/suvrat_about.png"
-import AvanishAbout from "../assets/avanish_about.png"
-import DamodarAbout2 from "../assets/damodar_about_2.png"
+import { Heart, Instagram, Mail, Sparkles } from 'lucide-react'
+import SuvratAbout from '../assets/suvrat_about.png'
+import AvanishAbout from '../assets/avanish_about.png'
+import DamodarAbout from '../assets/damodar_about_2.png'
+import bhavIcon from '../assets/collective/bhav-app-icon.png'
+import harmoniumIcon from '../assets/collective/harmonium-app-icon.png'
+
+const reveal = { initial: { opacity: 0, y: 24 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, margin: '-60px' }, transition: { duration: .65, ease: 'easeOut' as const } }
+
+const team = [
+  { name: 'Avanish Samala', role: 'Founder', email: 'avanishsamala@gmail.com', instagram: 'ava12nish', image: AvanishAbout, bio: 'Shapes the vision, products, and experience of the Bhav Collective.' },
+  { name: 'Damodar Kamani', role: 'Engineering', email: 'damodarkamani@gmail.com', instagram: 'dam_kamani', image: DamodarAbout, bio: 'Builds the technical foundation that brings each Bhav product to life.' },
+  { name: 'Suvrat Agrawal', role: 'Marketing', email: 'suvrat.agrawal@gmail.com', instagram: 'suvrat2108', image: SuvratAbout, bio: 'Helps the collective reach the people and communities it is made for.' },
+]
 
 export default function About() {
-  const team = [
-    {
-      name: 'Avanish Samala',
-      role: 'Founder', 
-      email: 'avanishsamala@gmail.com',
-      instagram: 'ava12nish',
-      image: AvanishAbout,
-      bio: 'Leads the vision for Bhāv.'
-    },
-    {
-      name: 'Damodar Kamani',
-      role: 'Engineer',
-      email: 'damodarkamani@gmail.com',
-      instagram:'dam_kamani',
-      image: DamodarAbout2,
-      bio: 'Leads technical operations.'
-    },
-    {
-      name: 'Suvrat Agrawal',
-      role: 'Growth',
-      email: 'suvrat.agrawal@gmail.com',
-      instagram: 'suvrat2108',
-      image: SuvratAbout,
-      bio: 'Leads marketing'
-    },
-  ]
-
-  return (
-    <motion.div
-      initial={{ opacity: 0, scale: 0.95 }}
-      animate={{ opacity: 1, scale: 1 }}
-      transition={{ duration: 0.3 }}
-      className="max-w-4xl mx-auto space-y-8 py-6"
-    >
-      <Card className="bg-card border border-border/85 shadow-sm text-foreground rounded-3xl overflow-hidden">
-        <CardHeader className="pt-8">
-          <CardTitle className="text-3xl font-marcellus text-center text-primary">Our Mission</CardTitle>
-        </CardHeader>
-        <CardContent className="p-6 pt-0 text-center max-w-2xl mx-auto">
-          <p className="text-base font-serif text-foreground/80 leading-relaxed">
-            Our mission is to connect people with the wisdom of the Vedas, creating accessible tools for spiritual habit building and fostering a global community of learning and growth.
-          </p>
-        </CardContent>
-      </Card>
-
-      <Card className="bg-card border border-border/85 shadow-sm text-foreground rounded-3xl">
-        <CardHeader className="pt-8">
-          <CardTitle className="text-3xl font-marcellus text-center">Our Team</CardTitle>
-        </CardHeader>
-        <CardContent className="p-8">
-          <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-3">
-            {team.map((person, index) => (
-              <motion.div
-                key={person.name}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.1 }}
-                className="text-center flex flex-col items-center"
-              >
-                <div className="mb-6 relative w-32 h-32">
-                  <img
-                    src={person.image}
-                    alt={person.name}
-                    className="rounded-full w-full h-full object-cover shadow-[0px_4px_16px_rgba(0,0,0,0.1)] border-2 border-border/40 cursor-pointer hover:border-primary transition-all"
-                  />
-                </div>
-                <h3 className="text-xl font-marcellus mb-1 font-semibold text-foreground">{person.name}</h3>
-                <p className="text-xs uppercase tracking-widest text-primary font-bold mb-3">{person.role}</p>
-                
-                <div className="space-y-1.5 mb-4 text-xs font-sans text-muted-foreground">
-                  <div 
-                    className="flex items-center justify-center gap-1.5 cursor-pointer hover:text-primary transition-colors"
-                    onClick={() => window.open(`mailto:${person.email}`, "_blank")}
-                  >
-                    <Mail size={14} />
-                    <span>{person.email}</span>
-                  </div>
-                  <div 
-                    className="flex items-center justify-center gap-1.5 cursor-pointer hover:text-primary transition-colors" 
-                    onClick={() => window.open(`https://instagram.com/${person.instagram}`, "_blank")}
-                  >
-                    <Instagram size={14} />
-                    <span>@{person.instagram}</span>
-                  </div>
-                </div>
-
-                <p className="text-muted-foreground text-sm font-serif leading-relaxed px-2">{person.bio}</p>
-              </motion.div>
-            ))}
-          </div>
-        </CardContent>
-      </Card>
-    </motion.div>
-  )
+  return <div className="collective-page compact-page story-compact-page">
+    <main className="story-dashboard">
+      <motion.section initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .65 }} className="story-compact-intro"><p className="eyebrow"><Sparkles size={14} /> Our story</p><h1>Devotion belongs<br /><em>in everyday life.</em></h1><p>Bhav is a small, independent collection of digital and physical tools made to support spiritual practice with beauty, simplicity, and care.</p><div className="story-mini-icons"><img src={bhavIcon} alt="Bhav app icon" /><img src={harmoniumIcon} alt="Bhav Harmonium app icon" /></div></motion.section>
+      <motion.section {...reveal} className="compact-mission"><Heart size={21} /><p className="eyebrow">Our mission</p><h2>To make thoughtful tools that help devotional practice feel more present, personal, and natural in everyday life.</h2><p>Bhav began with scripture, reflection, the Vaishnava calendar, and japa. Harmonium brought music into the family; the finger counter brings that intention into a simple physical object.</p><div className="compact-values"><span><strong>Practice first</strong>Useful before anything else.</span><span><strong>Quiet by design</strong>Warm, focused, and calm.</span><span><strong>Made personally</strong>Built for our community.</span></div></motion.section>
+      <section className="compact-team"><div className="compact-team-heading"><p className="eyebrow">The people behind Bhav</p><h2>A small team, building with care.</h2></div><div className="compact-team-list">{team.map((person, index) => <motion.article key={person.name} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .15 + index * .07 }}><img src={person.image} alt={person.name} /><div><p>{person.role}</p><h3>{person.name}</h3><div className="team-links"><a href={`mailto:${person.email}`} aria-label={`Email ${person.name}`}><Mail size={14} /></a><a href={`https://instagram.com/${person.instagram}`} target="_blank" rel="noreferrer" aria-label={`${person.name} on Instagram`}><Instagram size={14} /></a></div></div></motion.article>)}</div></section>
+    </main>
+  </div>
 }
